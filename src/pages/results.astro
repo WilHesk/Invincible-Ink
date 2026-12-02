@@ -1,125 +1,216 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import siteContent from '../data/site-content.json';
+import { getResultTheme } from '../lib/cms';
+
+const g = siteContent.global;
+const rp = siteContent.resultsPage;
+const caseStudies = siteContent.caseStudies || [];
 ---
 
-<Layout title="Results">
+<Layout title={siteContent.seo?.resultsTitle} description={siteContent.seo?.resultsDescription}>
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16">
     <div class="text-center max-w-3xl mx-auto mb-20">
-      <p class="text-sm font-semibold text-indigo-600 tracking-widest uppercase mb-4">Case studies</p>
+      <p
+        data-cms-text="resultsPage.eyebrow"
+        class="text-sm font-semibold text-indigo-600 tracking-widest uppercase mb-4"
+      >
+        {rp.eyebrow}
+      </p>
       <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 mb-8 leading-tight">
-        Creativity that <span class="text-indigo-600">delivers</span>.
+        <span data-cms-text="resultsPage.headingPrefix">{rp.headingPrefix}</span>{' '}
+        <span data-cms-text="resultsPage.headingHighlight" class="text-indigo-600">{rp.headingHighlight}</span><span data-cms-text="resultsPage.headingSuffix">{rp.headingSuffix}</span>
       </h1>
-      <p class="text-xl text-slate-600 font-light">
-        I've delivered results for all kinds of clients, from a global entertainment giant to a data-driven finance platform.
+      <p
+        data-cms-text="resultsPage.intro"
+        class="text-xl text-slate-600 font-light"
+      >
+        {rp.intro}
       </p>
     </div>
 
-    <div class="space-y-32">
-      <!-- Sports -->
-      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-        <div class="w-full lg:w-1/2 relative">
-          <div class="aspect-square bg-slate-100 rounded-[3rem] overflow-hidden relative shadow-2xl flex items-center justify-center group">
-            <!-- Placeholder for image -->
-            <div class="absolute inset-0 bg-gradient-to-br from-indigo-500 to-purple-600 opacity-90 transition-opacity group-hover:opacity-100"></div>
-            <div class="relative z-10 text-white text-center p-8">
-              <span class="block text-7xl font-black mb-4">4M+</span>
-              <span class="block text-xl font-medium opacity-90">Paying Guests</span>
-              <div class="w-12 h-1 bg-white/50 mx-auto my-6 rounded-full"></div>
-              <span class="block text-5xl font-black mb-4">240M</span>
-              <span class="block text-xl font-medium opacity-90">Website Views</span>
+    <div id="results-case-studies-list" class="space-y-32">
+      {caseStudies.map((cs, index) => {
+        const t = getResultTheme(cs.theme);
+        const reverse = index % 2 === 1;
+        const aspectClass = cs.aspect === 'landscape' ? 'aspect-[4/3]' : 'aspect-square';
+        const hasPhoto = Boolean(cs.photo && cs.photo.trim());
+        const hasStat2 = Boolean(cs.stat2Value && cs.stat2Value.trim());
+        return (
+          <div class={`flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12 lg:gap-20`}>
+            <div class="w-full lg:w-1/2 relative">
+              <div class={`${aspectClass} bg-slate-100 rounded-[3rem] overflow-hidden relative shadow-2xl flex items-center justify-center group`}>
+                {hasPhoto && (
+                  <img
+                    src={cs.photo}
+                    alt={cs.photoAlt || cs.title}
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
+                <div class={`absolute inset-0 bg-gradient-to-br ${t.gradient} ${hasPhoto ? 'opacity-65 group-hover:opacity-55' : 'opacity-90 group-hover:opacity-100'} transition-opacity`}></div>
+                <div class="relative z-10 text-white text-center p-8 drop-shadow-sm">
+                  {cs.stat1Value && (
+                    <span class={`block ${cs.stat1Value.length > 6 ? 'text-5xl' : 'text-7xl lg:text-8xl'} font-black mb-4`}>
+                      {cs.stat1Value}
+                    </span>
+                  )}
+                  {cs.stat1Label && (
+                    <span class="block text-xl lg:text-2xl font-medium opacity-95">
+                      {cs.stat1Label}
+                    </span>
+                  )}
+                  {hasStat2 && (
+                    <>
+                      <div class="w-12 h-1 bg-white/50 mx-auto my-6 rounded-full"></div>
+                      <span class="block text-5xl font-black mb-4">{cs.stat2Value}</span>
+                      {cs.stat2Label && (
+                        <span class="block text-xl font-medium opacity-95">{cs.stat2Label}</span>
+                      )}
+                    </>
+                  )}
+                  {cs.subNote && (
+                    <p class={`mt-6 ${t.note} text-lg`}>{cs.subNote}</p>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div class="w-full lg:w-1/2">
+              <h2 class="text-sm font-bold tracking-widest text-slate-400 uppercase mb-3">
+                {cs.category}
+              </h2>
+              <h3 class="text-4xl font-bold text-slate-900 mb-6 leading-tight">
+                {cs.title}
+              </h3>
+              <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                {cs.summary}
+              </p>
+              {cs.fullStory && cs.fullStory.trim() && (
+                <details class="group/story">
+                  <summary class={`list-none inline-flex items-center ${t.link} font-semibold transition-colors cursor-pointer select-none`}>
+                    <span>{cs.ctaLabel || 'Read full case study'}</span>
+                    <span class="ml-2 text-xl transition-transform group-open/story:rotate-90">&rarr;</span>
+                  </summary>
+                  <div class="mt-5 p-6 rounded-2xl bg-white border border-slate-200 text-slate-700 leading-relaxed space-y-3 shadow-sm">
+                    {cs.fullStory.split(/\n\s*\n/).map((para) => (
+                      <p>{para}</p>
+                    ))}
+                  </div>
+                </details>
+              )}
             </div>
           </div>
-        </div>
-        <div class="w-full lg:w-1/2">
-          <h2 class="text-sm font-bold tracking-widest text-slate-400 uppercase mb-3">Sports</h2>
-          <h3 class="text-4xl font-bold text-slate-900 mb-6 leading-tight">Global Lead Copywriter at LIV Golf</h3>
-          <p class="text-lg text-slate-600 mb-6 leading-relaxed">
-            I played a foundational role in the world's most disruptive sports project. My role spanned everything from brand architecture to event signage, helping establish the league in over 20 different countries.
-          </p>
-          <div class="inline-flex items-center text-indigo-600 font-semibold hover:text-indigo-700 transition-colors cursor-pointer">
-            Read full case study <span class="ml-2 text-xl">&rarr;</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Business and finance -->
-      <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20">
-        <div class="w-full lg:w-1/2 relative">
-          <div class="aspect-[4/3] bg-slate-100 rounded-[3rem] overflow-hidden relative shadow-2xl flex items-center justify-center group">
-            <div class="absolute inset-0 bg-gradient-to-tr from-emerald-400 to-teal-600 opacity-90 transition-opacity group-hover:opacity-100"></div>
-            <div class="relative z-10 text-white text-center p-8">
-              <span class="block text-8xl font-black mb-4">15%</span>
-              <span class="block text-2xl font-medium opacity-90">Average Open Rate</span>
-              <p class="mt-6 text-emerald-50 text-lg">Consistent daily engagement</p>
-            </div>
-          </div>
-        </div>
-        <div class="w-full lg:w-1/2">
-          <h2 class="text-sm font-bold tracking-widest text-slate-400 uppercase mb-3">Business & Finance</h2>
-          <h3 class="text-4xl font-bold text-slate-900 mb-6 leading-tight">Thought Leadership for Stockopedia</h3>
-          <p class="text-lg text-slate-600 mb-6 leading-relaxed">
-            I have produced a range of thought-leadership content for business and financial brands, channelling my journalistic background to provide original insights for a sophisticated audience.
-          </p>
-          <div class="inline-flex items-center text-emerald-600 font-semibold hover:text-emerald-700 transition-colors cursor-pointer">
-            Read full case study <span class="ml-2 text-xl">&rarr;</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Healthcare -->
-      <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-        <div class="w-full lg:w-1/2 relative">
-          <div class="aspect-square bg-slate-100 rounded-[3rem] overflow-hidden relative shadow-2xl flex items-center justify-center group">
-            <div class="absolute inset-0 bg-gradient-to-br from-rose-400 to-orange-500 opacity-90 transition-opacity group-hover:opacity-100"></div>
-            <div class="relative z-10 text-white text-center p-8">
-              <span class="block text-7xl font-black mb-4">19</span>
-              <span class="block text-2xl font-medium opacity-90">Countries Reached</span>
-              <p class="mt-6 text-rose-50 text-lg">International delegates connected</p>
-            </div>
-          </div>
-        </div>
-        <div class="w-full lg:w-1/2">
-          <h2 class="text-sm font-bold tracking-widest text-slate-400 uppercase mb-3">Healthcare</h2>
-          <h3 class="text-4xl font-bold text-slate-900 mb-6 leading-tight">Protect Our Future Too</h3>
-          <p class="text-lg text-slate-600 mb-6 leading-relaxed">
-            In tandem with The Keenfolks, a digital transformation agency in Barcelona, I led the creation of Protect Our Future Too — a global campaign to protect domestic animals from the effects of climate change.
-          </p>
-          <div class="inline-flex items-center text-rose-600 font-semibold hover:text-rose-700 transition-colors cursor-pointer">
-            Read full case study <span class="ml-2 text-xl">&rarr;</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- AI and machine learning -->
-      <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20">
-        <div class="w-full lg:w-1/2 relative">
-          <div class="aspect-[4/3] bg-slate-100 rounded-[3rem] overflow-hidden relative shadow-2xl flex items-center justify-center group">
-            <div class="absolute inset-0 bg-gradient-to-bl from-blue-500 to-indigo-800 opacity-90 transition-opacity group-hover:opacity-100"></div>
-            <div class="relative z-10 text-white text-center p-8">
-              <span class="block text-5xl font-black mb-4">Fan Caddie</span>
-              <span class="block text-xl font-medium opacity-90">The first chatbot for golf fans</span>
-            </div>
-          </div>
-        </div>
-        <div class="w-full lg:w-1/2">
-          <h2 class="text-sm font-bold tracking-widest text-slate-400 uppercase mb-3">AI & Machine Learning</h2>
-          <h3 class="text-4xl font-bold text-slate-900 mb-6 leading-tight">Native Fluency in Tech</h3>
-          <p class="text-lg text-slate-600 mb-6 leading-relaxed">
-            Before Claude. Before Gemini. Even before ChatGPT, I was covering AI as both a journalist and copywriter, building the knowledge which means I can communicate this topic with native fluency.
-          </p>
-          <div class="inline-flex items-center text-blue-600 font-semibold hover:text-blue-700 transition-colors cursor-pointer">
-            Read full case study <span class="ml-2 text-xl">&rarr;</span>
-          </div>
-        </div>
-      </div>
+        );
+      })}
     </div>
-    
+
     <div class="mt-32 border-t border-slate-200 pt-16 text-center">
-      <h2 class="text-4xl font-bold text-slate-900 mb-6">Want results like these?</h2>
-      <p class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto font-light">Tell me what you're trying to achieve on a free discovery call, and I'll show you exactly how I'd approach it.</p>
-      <a href="https://calendly.com/garethbcn/30min?month=2026-09" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-8 py-4 rounded-full shadow-lg text-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 hover:shadow-indigo-500/30 transition-all hover:scale-105">
-        Book a Call
+      <h2
+        data-cms-text="resultsPage.ctaHeading"
+        class="text-4xl font-bold text-slate-900 mb-6"
+      >
+        {rp.ctaHeading}
+      </h2>
+      <p
+        data-cms-text="resultsPage.ctaBody"
+        class="text-xl text-slate-600 mb-10 max-w-2xl mx-auto font-light"
+      >
+        {rp.ctaBody}
+      </p>
+      <a
+        href={g.calendlyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cms-cta-link="true"
+        data-cms-text="resultsPage.ctaButtonLabel"
+        data-cta-track="book-a-call"
+        data-cta-source="results-cta"
+        class="inline-flex items-center justify-center px-8 py-4 rounded-full shadow-lg text-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 hover:shadow-indigo-500/30 transition-all hover:scale-105"
+      >
+        {rp.ctaButtonLabel || g.ctaLabel}
       </a>
     </div>
   </div>
 </Layout>
+
+<script>
+  import { getResultTheme } from '../lib/cms';
+
+  function escapeHtml(val: unknown): string {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderCaseStudies(caseStudies: any[]) {
+    const container = document.getElementById('results-case-studies-list');
+    if (!container || !Array.isArray(caseStudies) || caseStudies.length === 0) return;
+
+    container.innerHTML = caseStudies
+      .map((cs, index) => {
+        const t = getResultTheme(cs.theme);
+        const reverse = index % 2 === 1;
+        const aspectClass = cs.aspect === 'landscape' ? 'aspect-[4/3]' : 'aspect-square';
+        const hasPhoto = typeof cs.photo === 'string' && cs.photo.trim().length > 0;
+        const hasStat2 = typeof cs.stat2Value === 'string' && cs.stat2Value.trim().length > 0;
+        const stat1Val = String(cs.stat1Value || '');
+        const stat1Size = stat1Val.length > 6 ? 'text-5xl' : 'text-7xl lg:text-8xl';
+
+        const storyHtml =
+          typeof cs.fullStory === 'string' && cs.fullStory.trim().length > 0
+            ? `<details class="group/story">
+                <summary class="list-none inline-flex items-center ${t.link} font-semibold transition-colors cursor-pointer select-none">
+                  <span>${escapeHtml(cs.ctaLabel || 'Read full case study')}</span>
+                  <span class="ml-2 text-xl transition-transform group-open/story:rotate-90">&rarr;</span>
+                </summary>
+                <div class="mt-5 p-6 rounded-2xl bg-white border border-slate-200 text-slate-700 leading-relaxed space-y-3 shadow-sm">
+                  ${cs.fullStory
+                    .split(/\n\s*\n/)
+                    .map((p: string) => `<p>${escapeHtml(p)}</p>`)
+                    .join('')}
+                </div>
+              </details>`
+            : '';
+
+        return `<div class="flex flex-col ${reverse ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12 lg:gap-20">
+          <div class="w-full lg:w-1/2 relative">
+            <div class="${aspectClass} bg-slate-100 rounded-[3rem] overflow-hidden relative shadow-2xl flex items-center justify-center group">
+              ${
+                hasPhoto
+                  ? `<img src="${escapeHtml(cs.photo)}" alt="${escapeHtml(cs.photoAlt || cs.title)}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />`
+                  : ''
+              }
+              <div class="absolute inset-0 bg-gradient-to-br ${t.gradient} ${hasPhoto ? 'opacity-65 group-hover:opacity-55' : 'opacity-90 group-hover:opacity-100'} transition-opacity"></div>
+              <div class="relative z-10 text-white text-center p-8 drop-shadow-sm">
+                ${stat1Val ? `<span class="block ${stat1Size} font-black mb-4">${escapeHtml(stat1Val)}</span>` : ''}
+                ${cs.stat1Label ? `<span class="block text-xl lg:text-2xl font-medium opacity-95">${escapeHtml(cs.stat1Label)}</span>` : ''}
+                ${
+                  hasStat2
+                    ? `<div class="w-12 h-1 bg-white/50 mx-auto my-6 rounded-full"></div>
+                       <span class="block text-5xl font-black mb-4">${escapeHtml(cs.stat2Value)}</span>
+                       ${cs.stat2Label ? `<span class="block text-xl font-medium opacity-95">${escapeHtml(cs.stat2Label)}</span>` : ''}`
+                    : ''
+                }
+                ${cs.subNote ? `<p class="mt-6 ${t.note} text-lg">${escapeHtml(cs.subNote)}</p>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="w-full lg:w-1/2">
+            <h2 class="text-sm font-bold tracking-widest text-slate-400 uppercase mb-3">${escapeHtml(cs.category)}</h2>
+            <h3 class="text-4xl font-bold text-slate-900 mb-6 leading-tight">${escapeHtml(cs.title)}</h3>
+            <p class="text-lg text-slate-600 mb-6 leading-relaxed">${escapeHtml(cs.summary)}</p>
+            ${storyHtml}
+          </div>
+        </div>`;
+      })
+      .join('');
+  }
+
+  window.addEventListener('invincible:cms-updated', (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail && Array.isArray(detail.caseStudies)) {
+      renderCaseStudies(detail.caseStudies);
+    }
+  });
+</script>

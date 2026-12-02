@@ -1,0 +1,11 @@
+[
+  {
+    "email": "wilhesk@gmail.com",
+    "name": "Wil Hesketh",
+    "role": "main-admin",
+    "passwordHash": "",
+    "salt": "",
+    "verified": true,
+    "updatedAt": "2026-12-02T19:00:00.000Z"
+  }
+]

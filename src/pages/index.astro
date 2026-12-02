@@ -1,23 +1,13 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import siteContent from '../data/site-content.json';
 
-const logos = [
-  { name: 'Newsweeklogo', scale: 1 },
-  { name: 'bbclogo', scale: 1.25 },
-  { name: 'citywirelogo', scale: 1.25 },
-  { name: 'dowjoneslogo', scale: 1.25 },
-  { name: 'independentlogo', scale: 1.25 },
-  { name: 'keenfolkslogo', scale: 0.6 },
-  { name: 'livgolflogo', scale: 1 },
-  { name: 'maersklogo', scale: 1.25 },
-  { name: 'msdlogo', scale: 1 },
-  { name: 'sundaytimeslogo', scale: 1 },
-  { name: 'talksportlogo', scale: 1 },
-  { name: 'wsjlogo', scale: 1 }
-];
+const g = siteContent.global;
+const h = siteContent.home;
+const logos = siteContent.brands || [];
 ---
 
-<Layout title="Freelance Copywriter">
+<Layout title={siteContent.seo?.homeTitle} description={siteContent.seo?.homeDescription}>
   <!-- Hero Section -->
   <section class="relative min-h-[90vh] flex flex-col justify-between overflow-hidden bg-slate-900 text-white">
     <!-- Abstract Background Elements -->
@@ -25,64 +15,115 @@ const logos = [
       <div class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-indigo-600/30 blur-[100px] mix-blend-screen"></div>
       <div class="absolute top-1/2 -right-32 w-[600px] h-[600px] rounded-full bg-violet-600/20 blur-[120px] mix-blend-screen"></div>
     </div>
-    
+
     <div class="pt-24 md:pt-32"></div>
-    
+
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center flex-grow flex flex-col justify-center pb-12">
-      <p class="text-sm font-bold text-indigo-400 tracking-widest uppercase mb-6">Freelance copywriter</p>
-      
-      <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-8">
-        Get the edge with <br/>
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400">
-          human flair.
+      <p
+        data-cms-text="home.heroEyebrow"
+        class="text-sm font-bold text-indigo-400 tracking-widest uppercase mb-6"
+      >
+        {h.heroEyebrow}
+      </p>
+
+      <h1 class="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight mb-8 text-white">
+        <span data-cms-text="home.heroHeadlinePrefix">{h.heroHeadlinePrefix}</span> <br />
+        <span
+          data-cms-text="home.heroHeadlineHighlight"
+          class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400"
+        >
+          {h.heroHeadlineHighlight}
         </span>
       </h1>
-      
-      <p class="mt-6 text-xl md:text-2xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-12 font-light">
-        Your competitors are making the same mistake: relying on tired AI clichés. 
-        Stand out with copy that's fresh, fearless, and authentic.
+
+      <p
+        data-cms-text="home.heroSubheading"
+        class="mt-6 text-xl md:text-2xl text-slate-300 leading-relaxed max-w-3xl mx-auto mb-12 font-light"
+      >
+        {h.heroSubheading}
       </p>
 
       <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-        <a href="https://calendly.com/garethbcn/30min?month=2026-09" target="_blank" rel="noopener noreferrer" class="px-8 py-4 rounded-full bg-indigo-500 hover:bg-indigo-600 text-white font-semibold text-lg transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:shadow-[0_0_30px_rgba(99,102,241,0.6)]">
-          Book a Call
+        <a
+          href={g.calendlyUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cms-cta-link="true"
+          data-cms-text="home.heroPrimaryCtaLabel"
+          data-cta-track="book-a-call"
+          data-cta-source="home-hero"
+          class="px-8 py-4 rounded-full bg-indigo-500 hover:bg-indigo-600 text-white font-semibold text-lg transition-all shadow-[0_0_20px_rgba(99,102,241,0.4)] hover:shadow-[0_0_30px_rgba(99,102,241,0.6)]"
+        >
+          {h.heroPrimaryCtaLabel || g.ctaLabel}
         </a>
-        <a href="/results" class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-lg backdrop-blur-md transition-all border border-white/10">
-          See the results
+        <a
+          href={h.heroSecondaryCtaHref || '/results'}
+          data-cms-href="home.heroSecondaryCtaHref"
+          data-cms-text="home.heroSecondaryCtaLabel"
+          class="px-8 py-4 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-lg backdrop-blur-md transition-all border border-white/10"
+        >
+          {h.heroSecondaryCtaLabel}
         </a>
+      </div>
+
+      <!-- Optional Hero Photo (shown when uploaded in Admin Studio) -->
+      <div
+        data-cms-img-wrapper="home.heroImage"
+        hidden={!h.heroImage}
+        class="mt-12 max-w-3xl mx-auto"
+      >
+        <img
+          src={h.heroImage || ''}
+          alt={h.heroImageAlt || 'Invincible Ink'}
+          data-cms-img="home.heroImage"
+          data-cms-alt="home.heroImageAlt"
+          class="w-full max-h-[420px] object-cover rounded-3xl border border-white/15 shadow-2xl"
+        />
       </div>
     </div>
 
     <!-- Brands Carousel Section (Above the fold) -->
     <div class="relative z-10 w-full py-10 bg-black shadow-inner">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 text-center">
-        <h2 class="text-xs font-bold text-slate-500 uppercase tracking-widest">Brands I've worked with</h2>
+        <h2
+          data-cms-text="home.brandsHeading"
+          class="text-xs font-bold text-slate-500 uppercase tracking-widest"
+        >
+          {h.brandsHeading}
+        </h2>
       </div>
-      
+
       <div class="relative flex overflow-x-hidden group">
         <!-- First Marquee -->
-        <div class="animate-marquee whitespace-nowrap flex items-center gap-12 md:gap-20 px-8">
+        <div
+          id="brands-marquee-track-1"
+          class="animate-marquee whitespace-nowrap flex items-center gap-12 md:gap-20 px-8"
+        >
           {logos.map((logo) => (
             <div class="h-16 w-32 md:h-20 md:w-40 flex items-center justify-center shrink-0">
-              <img 
-                src={`/logos/${logo.name}.png`} 
-                alt={logo.name} 
+              <img
+                src={logo.src}
+                alt={logo.name}
                 class="max-h-full max-w-full object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
-                style={`transform: scale(${logo.scale})`}
+                style={`transform: scale(${logo.scale ?? 1})`}
               />
             </div>
           ))}
         </div>
-        
+
         <!-- Second Marquee (duplicate for seamless loop) -->
-        <div class="absolute top-0 animate-marquee2 whitespace-nowrap flex items-center gap-12 md:gap-20 px-8">
+        <div
+          id="brands-marquee-track-2"
+          aria-hidden="true"
+          class="absolute top-0 animate-marquee2 whitespace-nowrap flex items-center gap-12 md:gap-20 px-8"
+        >
           {logos.map((logo) => (
             <div class="h-16 w-32 md:h-20 md:w-40 flex items-center justify-center shrink-0">
-              <img 
-                src={`/logos/${logo.name}.png`} 
-                alt={logo.name} 
+              <img
+                src={logo.src}
+                alt={logo.name}
                 class="max-h-full max-w-full object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300"
-                style={`transform: scale(${logo.scale})`}
+                style={`transform: scale(${logo.scale ?? 1})`}
               />
             </div>
           ))}
@@ -96,20 +137,50 @@ const logos = [
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="bg-white rounded-[2rem] p-10 md:p-16 shadow-xl shadow-slate-200/50 border border-slate-100 relative overflow-hidden">
         <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-50 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
-        
+
         <div class="relative z-10">
-          <p class="text-sm font-bold text-indigo-600 tracking-widest uppercase mb-4">Why not just use AI?</p>
-          <h2 class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-8 leading-tight">
-            Your big idea deserves better than slop
+          <p
+            data-cms-text="home.whyEyebrow"
+            class="text-sm font-bold text-indigo-600 tracking-widest uppercase mb-4"
+          >
+            {h.whyEyebrow}
+          </p>
+          <h2
+            data-cms-text="home.whyHeading"
+            class="text-4xl md:text-5xl font-extrabold text-slate-900 mb-8 leading-tight"
+          >
+            {h.whyHeading}
           </h2>
-          
+
+          <!-- Optional Feature Photo -->
+          <div
+            data-cms-img-wrapper="home.whyImage"
+            hidden={!h.whyImage}
+            class="mb-8"
+          >
+            <img
+              src={h.whyImage || ''}
+              alt={h.whyImageAlt || 'Invincible Ink'}
+              data-cms-img="home.whyImage"
+              data-cms-alt="home.whyImageAlt"
+              class="w-full max-h-[380px] object-cover rounded-2xl border border-slate-200 shadow-sm"
+            />
+          </div>
+
           <div class="space-y-6 text-xl text-slate-600 leading-relaxed font-light">
-            <p>Your company is built on an idea that's unique, ambitious and built on rigorous research.</p>
-            <p>You <em>could</em> settle for AI slop. Lots of other people have made that choice. But AI will never really sound like you.</p>
-            
+            <p data-cms-text="home.whyParagraph1" data-cms-optional="true" hidden={!h.whyParagraph1}>
+              {h.whyParagraph1}
+            </p>
+            <p data-cms-text="home.whyParagraph2" data-cms-optional="true" hidden={!h.whyParagraph2}>
+              {h.whyParagraph2}
+            </p>
+
             <div class="mt-12 bg-indigo-900 text-white p-8 rounded-2xl border-l-4 border-indigo-400">
-              <p class="font-medium text-lg italic">
-                "By working with me, your brand will get the copy it deserves — unique to you, compelling to everyone."
+              <p
+                data-cms-text="home.whyQuote"
+                class="font-medium text-lg italic"
+              >
+                {h.whyQuote}
               </p>
             </div>
           </div>
@@ -118,3 +189,41 @@ const logos = [
     </div>
   </section>
 </Layout>
+
+<script>
+  function escapeHtml(val: unknown): string {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderBrandsCarousel(brands: any[]) {
+    if (!Array.isArray(brands) || brands.length === 0) return;
+    const track1 = document.getElementById('brands-marquee-track-1');
+    const track2 = document.getElementById('brands-marquee-track-2');
+    if (!track1 || !track2) return;
+
+    const markup = brands
+      .filter((b) => b && b.src)
+      .map((logo) => {
+        const scaleNum = Number(logo.scale);
+        const safeScale = Number.isFinite(scaleNum) && scaleNum > 0 ? scaleNum : 1;
+        return `<div class="h-16 w-32 md:h-20 md:w-40 flex items-center justify-center shrink-0">
+          <img src="${escapeHtml(logo.src)}" alt="${escapeHtml(logo.name || 'Brand logo')}" class="max-h-full max-w-full object-contain grayscale opacity-60 hover:opacity-100 hover:grayscale-0 transition-all duration-300" style="transform: scale(${safeScale})" />
+        </div>`;
+      })
+      .join('');
+
+    track1.innerHTML = markup;
+    track2.innerHTML = markup;
+  }
+
+  window.addEventListener('invincible:cms-updated', (e: Event) => {
+    const detail = (e as CustomEvent).detail;
+    if (detail && Array.isArray(detail.brands)) {
+      renderBrandsCarousel(detail.brands);
+    }
+  });
+</script>

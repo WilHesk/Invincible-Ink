@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import AdminStudio from '../components/AdminStudio';
+import siteContent from '../data/site-content.json';
+import adminAccounts from '../data/admin-accounts.json';
+---
+
+<Layout
+  title="Admin Studio | Invincible Ink"
+  description="Owner login and whole-site editor for Invincible Ink copy, photos, brand logos, services, case studies, and testimonials."
+  hideHeaderFooter={true}
+>
+  <script
+    is:inline
+    src="https://identity.netlify.com/v1/netlify-identity-widget.js"
+  ></script>
+
+  <AdminStudio
+    client:load
+    initialSiteContent={siteContent}
+    initialAdminAccounts={adminAccounts}
+  />
+</Layout>

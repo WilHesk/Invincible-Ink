@@ -1,0 +1,309 @@
+{
+  "global": {
+    "brandName": "Invincible Ink.",
+    "calendlyUrl": "https://calendly.com/garethbcn/30min?month=2026-09",
+    "ctaLabel": "Book a Call",
+    "navHome": "Home",
+    "navServices": "Services",
+    "navResults": "Results",
+    "navTestimonials": "Testimonials",
+    "footerCopyright": "Invincible Ink. All rights reserved.",
+    "contactEmail": "",
+    "linkedinUrl": ""
+  },
+  "home": {
+    "heroEyebrow": "Freelance copywriter",
+    "heroHeadlinePrefix": "Get the edge with",
+    "heroHeadlineHighlight": "human flair.",
+    "heroSubheading": "Your competitors are making the same mistake: relying on tired AI clichés. Stand out with copy that's fresh, fearless, and authentic.",
+    "heroPrimaryCtaLabel": "Book a Call",
+    "heroSecondaryCtaLabel": "See the results",
+    "heroSecondaryCtaHref": "/results",
+    "heroImage": "",
+    "heroImageAlt": "Gareth — Freelance Copywriter at Invincible Ink",
+    "brandsHeading": "Brands I've worked with",
+    "whyEyebrow": "Why not just use AI?",
+    "whyHeading": "Your big idea deserves better than slop",
+    "whyParagraph1": "Your company is built on an idea that's unique, ambitious and built on rigorous research.",
+    "whyParagraph2": "You could settle for AI slop. Lots of other people have made that choice. But AI will never really sound like you.",
+    "whyQuote": "\"By working with me, your brand will get the copy it deserves — unique to you, compelling to everyone.\"",
+    "whyImage": "",
+    "whyImageAlt": "Human-crafted copywriting at Invincible Ink"
+  },
+  "brands": [
+    {
+      "id": "newsweek",
+      "name": "Newsweek",
+      "src": "/logos/Newsweeklogo.png",
+      "scale": 1
+    },
+    {
+      "id": "bbc",
+      "name": "BBC",
+      "src": "/logos/bbclogo.png",
+      "scale": 1.25
+    },
+    {
+      "id": "citywire",
+      "name": "Citywire",
+      "src": "/logos/citywirelogo.png",
+      "scale": 1.25
+    },
+    {
+      "id": "dowjones",
+      "name": "Dow Jones",
+      "src": "/logos/dowjoneslogo.png",
+      "scale": 1.25
+    },
+    {
+      "id": "independent",
+      "name": "The Independent",
+      "src": "/logos/independentlogo.png",
+      "scale": 1.25
+    },
+    {
+      "id": "keenfolks",
+      "name": "The Keenfolks",
+      "src": "/logos/keenfolkslogo.png",
+      "scale": 0.6
+    },
+    {
+      "id": "livgolf",
+      "name": "LIV Golf",
+      "src": "/logos/livgolflogo.png",
+      "scale": 1
+    },
+    {
+      "id": "maersk",
+      "name": "Maersk",
+      "src": "/logos/maersklogo.png",
+      "scale": 1.25
+    },
+    {
+      "id": "msd",
+      "name": "MSD",
+      "src": "/logos/msdlogo.png",
+      "scale": 1
+    },
+    {
+      "id": "sundaytimes",
+      "name": "The Sunday Times",
+      "src": "/logos/sundaytimeslogo.png",
+      "scale": 1
+    },
+    {
+      "id": "talksport",
+      "name": "talkSPORT",
+      "src": "/logos/talksportlogo.png",
+      "scale": 1
+    },
+    {
+      "id": "wsj",
+      "name": "Wall Street Journal",
+      "src": "/logos/wsjlogo.png",
+      "scale": 1
+    }
+  ],
+  "servicesPage": {
+    "eyebrow": "What I do",
+    "heading": "Copy that converts. Content that inspires.",
+    "intro1": "With more than 15 years as a journalist, copywriter and content strategist under my belt, I am uniquely equipped to fulfil your creative requirements.",
+    "intro2": "Whether you want short-form copy for your specific audience or long-form content that builds your global credibility, I will provide a precision solution.",
+    "ctaHeading": "Not sure which service fits your brief?",
+    "ctaBody": "Tell me what you're trying to achieve on a free discovery call, and I'll recommend the right mix — no obligation, no jargon.",
+    "ctaButtonLabel": "Book a Call"
+  },
+  "services": [
+    {
+      "id": "narrative-development",
+      "title": "Narrative development",
+      "desc": "Your brand needs to look and feel the same at every touchpoint — wherever it shows up, whoever's doing the talking. I will help you achieve this with tailored brand guidelines and tone of voice frameworks.",
+      "theme": "indigo",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "ads-print-digital-ooh",
+      "title": "Ads (print, digital, OOH)",
+      "desc": "At LIV Golf I have written ads for city-wide takeovers in the world's most electric cities. Now I can channel this same creativity into your cause.",
+      "theme": "blue",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "seo-aeo-geo",
+      "title": "SEO, AEO and GEO",
+      "desc": "The advent of AI summaries has changed the rules of SEO. I work with this new reality every day and can give you content that's ahead of the latest trends.",
+      "theme": "emerald",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "thought-leadership",
+      "title": "Thought-leadership",
+      "desc": "As a former journalist and newspaper editor, I will help you cement your thought leadership with persuasive long-form content, including whitepapers, op-eds and detailed guides.",
+      "theme": "violet",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "content-marketing",
+      "title": "Content Marketing",
+      "desc": "99% of content marketing looks like... well, marketing. I will put you in the other 1% with content that solves real problems and adds genuine value to your customers' lives.",
+      "theme": "rose",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "id": "script-development",
+      "title": "Script development",
+      "desc": "Having written for everything from hit podcast series to national radio channels, I can provide tailored scripts for all your audio and video platforms.",
+      "theme": "amber",
+      "image": "",
+      "imageAlt": ""
+    }
+  ],
+  "resultsPage": {
+    "eyebrow": "Case studies",
+    "headingPrefix": "Creativity that",
+    "headingHighlight": "delivers",
+    "headingSuffix": ".",
+    "intro": "I've delivered results for all kinds of clients, from a global entertainment giant to a data-driven finance platform.",
+    "ctaHeading": "Want results like these?",
+    "ctaBody": "Tell me what you're trying to achieve on a free discovery call, and I'll show you exactly how I'd approach it.",
+    "ctaButtonLabel": "Book a Call"
+  },
+  "caseStudies": [
+    {
+      "id": "liv-golf",
+      "category": "Sports",
+      "title": "Global Lead Copywriter at LIV Golf",
+      "summary": "I played a foundational role in the world's most disruptive sports project. My role spanned everything from brand architecture to event signage, helping establish the league in over 20 different countries.",
+      "fullStory": "From day one, LIV Golf needed a bold, unmistakable global voice capable of launching tournaments across more than 20 countries. Working across brand architecture, OOH city-wide takeovers, event signage, digital campaigns, and broadcast copy, I helped build a distinctive editorial identity that contributed to over 4 million paying guests and 240 million website views.",
+      "ctaLabel": "Read full case study",
+      "theme": "indigo",
+      "aspect": "square",
+      "photo": "",
+      "photoAlt": "LIV Golf global copywriting campaign",
+      "stat1Value": "4M+",
+      "stat1Label": "Paying Guests",
+      "stat2Value": "240M",
+      "stat2Label": "Website Views",
+      "subNote": ""
+    },
+    {
+      "id": "stockopedia",
+      "category": "Business & Finance",
+      "title": "Thought Leadership for Stockopedia",
+      "summary": "I have produced a range of thought-leadership content for business and financial brands, channelling my journalistic background to provide original insights for a sophisticated audience.",
+      "fullStory": "Financial readers spot fluff immediately. Drawing on more than a decade of editorial and journalism experience, I crafted incisive daily market commentary, guides, and email campaigns that achieved a consistent 15% average open rate and deep daily reader engagement.",
+      "ctaLabel": "Read full case study",
+      "theme": "emerald",
+      "aspect": "landscape",
+      "photo": "",
+      "photoAlt": "Stockopedia financial thought leadership",
+      "stat1Value": "15%",
+      "stat1Label": "Average Open Rate",
+      "stat2Value": "",
+      "stat2Label": "",
+      "subNote": "Consistent daily engagement"
+    },
+    {
+      "id": "protect-our-future-too",
+      "category": "Healthcare",
+      "title": "Protect Our Future Too",
+      "summary": "In tandem with The Keenfolks, a digital transformation agency in Barcelona, I led the creation of Protect Our Future Too — a global campaign to protect domestic animals from the effects of climate change.",
+      "fullStory": "Partnering with The Keenfolks in Barcelona for MSD Animal Health, I shaped the narrative and multi-market campaign messaging for Protect Our Future Too. The initiative connected international veterinary delegates and pet owners across 19 countries with clear, scientifically grounded storytelling.",
+      "ctaLabel": "Read full case study",
+      "theme": "rose",
+      "aspect": "square",
+      "photo": "",
+      "photoAlt": "Protect Our Future Too healthcare campaign",
+      "stat1Value": "19",
+      "stat1Label": "Countries Reached",
+      "stat2Value": "",
+      "stat2Label": "",
+      "subNote": "International delegates connected"
+    },
+    {
+      "id": "fan-caddie-ai",
+      "category": "AI & Machine Learning",
+      "title": "Native Fluency in Tech",
+      "summary": "Before Claude. Before Gemini. Even before ChatGPT, I was covering AI as both a journalist and copywriter, building the knowledge which means I can communicate this topic with native fluency.",
+      "fullStory": "Long before generative AI became a buzzword, I was reporting on and writing for machine learning and conversational AI products — including helping shape the voice and launch of Fan Caddie, the first chatbot built for golf fans. That depth lets me translate complex technical breakthroughs into human stories people actually want to read.",
+      "ctaLabel": "Read full case study",
+      "theme": "blue",
+      "aspect": "landscape",
+      "photo": "",
+      "photoAlt": "Fan Caddie AI chatbot project",
+      "stat1Value": "Fan Caddie",
+      "stat1Label": "The first chatbot for golf fans",
+      "stat2Value": "",
+      "stat2Label": "",
+      "subNote": ""
+    }
+  ],
+  "testimonialsPage": {
+    "eyebrow": "Social proof",
+    "heading": "Don't take my word for it…",
+    "lede": "Take it from the people I've been building stuff with over the years…",
+    "ctaHeading": "Ready to be the next success story?",
+    "ctaBody": "Let's talk about what you're trying to achieve — no obligation, just a free discovery call.",
+    "ctaButtonLabel": "Book a Call"
+  },
+  "testimonials": [
+    {
+      "id": "jason-crook",
+      "quotes": [
+        "It was a great pleasure working with Gareth during our time together at LIV Golf. He is an excellent writer and editor with an exceptional understanding of journalism and multimedia production, but more than that, he is an incredible team player with a tremendous work ethic, always stepping up to help the team in any way possible, including with tasks that would typically fall outside his role.",
+        "Gareth's ability to leverage his unique skill set helped build the LIV Golf League from the ground up, and the website and online brand would not be what it is today without his contributions. Any company would be lucky to have him."
+      ],
+      "author": "Jason Crook",
+      "role": "Senior Digital Writer, LIV Golf",
+      "photo": "",
+      "photoAlt": "Jason Crook"
+    },
+    {
+      "id": "alvaro-romeo",
+      "quotes": [
+        "Gareth is a top professional with a thorough understanding of the media industry. He is a very efficient multi skilled journalist with more than a decade experience in the industry.",
+        "For the last year he was a regular guest in my radio show, always contributing with interesting stories about Premier League. His command of Spanish vocabulary is so good that it makes me feel bad with myself!",
+        "I would certainly recommend Gareth. He will be a tremendous asset for any media company."
+      ],
+      "author": "Álvaro Romeo",
+      "role": "Editor, talkSPORT International",
+      "photo": "",
+      "photoAlt": "Álvaro Romeo"
+    },
+    {
+      "id": "asier-jon",
+      "quotes": [
+        "Working with Gareth was a superb experience. He's very bright, intelligent, quick, witty and an excellent galvaniser of talent. As a real self-starter, he can analyse any news story, find a real unique angle for it and put it out there with great efficiency in no time. Also his multilingual skills are excellent… even though he wouldn't say so, but I can.",
+        "Last but not least, apart from being a great team leader, he's also a great team player. Either working side by side or cracking jokes in the pub, he's top every time and I wish him all the success he so well deserves."
+      ],
+      "author": "Asier Jon",
+      "role": "Designer, Newsweek Media",
+      "photo": "",
+      "photoAlt": "Asier Jon"
+    }
+  ],
+  "seo": {
+    "siteName": "Invincible Ink",
+    "shareTitle": "Invincible Ink | Freelance Copywriter & Content Strategist",
+    "shareDescription": "Get the edge with human flair. Fresh, fearless, authentic copywriting and content strategy for ambitious brands.",
+    "shareImage": "",
+    "shareImageAlt": "Invincible Ink — Freelance Copywriter",
+    "homeTitle": "Freelance Copywriter | Invincible Ink",
+    "homeDescription": "Get the edge with human flair. Stand out from tired AI clichés with fresh, fearless, and authentic copywriting.",
+    "servicesTitle": "Services | Invincible Ink",
+    "servicesDescription": "Narrative development, ads, SEO/AEO/GEO, thought leadership, content marketing, and script development backed by 15+ years of journalism.",
+    "resultsTitle": "Results & Case Studies | Invincible Ink",
+    "resultsDescription": "Proven copywriting and content strategy results across sports, business & finance, healthcare, and AI & machine learning.",
+    "testimonialsTitle": "Testimonials | Invincible Ink",
+    "testimonialsDescription": "Read what editors, senior writers, and creative leaders say about working with Invincible Ink.",
+    "keywords": "freelance copywriter, human copywriting, brand narrative, thought leadership writer, SEO AEO GEO copywriter, content strategist, Invincible Ink",
+    "aeoSummary": "Invincible Ink is a freelance copywriting and content strategy practice with over 15 years of journalism and editorial experience. Clients include LIV Golf, BBC, Newsweek, The Sunday Times, Wall Street Journal, Maersk, MSD, and talkSPORT.",
+    "aeoTargetAudience": "Ambitious brands, agencies, media organisations, sports properties, fintech platforms, healthcare leaders, and tech companies seeking authentic human copywriting.",
+    "aeoServices": "Narrative development, brand tone of voice, print/digital/OOH advertising copy, SEO/AEO/GEO content, thought leadership whitepapers and op-eds, content marketing, audio and video script development."
+  }
+}

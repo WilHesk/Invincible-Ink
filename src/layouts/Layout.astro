@@ -1,52 +1,513 @@
 ---
 import '../styles/global.css';
+import siteContent from '../data/site-content.json';
 
 interface Props {
-  title: string;
+  title?: string;
+  description?: string;
+  hideHeaderFooter?: boolean;
 }
 
-const { title } = Astro.props;
+const g = siteContent.global;
+const seo = siteContent.seo || ({} as any);
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const pageTitleByPath: Record<string, string | undefined> = {
+  '/': seo.homeTitle,
+  '/services': seo.servicesTitle,
+  '/results': seo.resultsTitle,
+  '/testimonials': seo.testimonialsTitle,
+};
+
+const pageDescByPath: Record<string, string | undefined> = {
+  '/': seo.homeDescription,
+  '/services': seo.servicesDescription,
+  '/results': seo.resultsDescription,
+  '/testimonials': seo.testimonialsDescription,
+};
+
+const {
+  title,
+  description = pageDescByPath[pathname] ||
+    seo.shareDescription ||
+    "Get the edge with human flair. Fresh, fearless, authentic copywriting and content strategy.",
+  hideHeaderFooter = false,
+} = Astro.props;
+
+const resolvedTitle =
+  title ||
+  pageTitleByPath[pathname] ||
+  seo.shareTitle ||
+  'Invincible Ink | Freelance Copywriter';
+
+const fullTitle = resolvedTitle.includes('Invincible Ink')
+  ? resolvedTitle
+  : `${resolvedTitle} | Invincible Ink`;
+
+const shareTitle =
+  pathname === '/' && seo.shareTitle ? seo.shareTitle : fullTitle;
+const shareDescription =
+  pathname === '/' && seo.shareDescription ? seo.shareDescription : description;
+const shareImage = seo.shareImage || '';
+const shareImageAlt =
+  seo.shareImageAlt || 'Invincible Ink — Freelance Copywriter';
+const siteName = seo.siteName || 'Invincible Ink';
+const seoKeywords = seo.keywords || '';
+
+const orgSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'ProfessionalService'],
+  name: siteName,
+  description: seo.aeoSummary || shareDescription,
+  knowsAbout: String(seo.aeoServices || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
+  audience: {
+    '@type': 'Audience',
+    audienceType: seo.aeoTargetAudience || '',
+  },
+};
 ---
 
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
-    <title>{title} | Invincible Ink</title>
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {seoKeywords && <meta name="keywords" content={seoKeywords} />}
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={shareTitle} />
+    <meta property="og:description" content={shareDescription} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={shareImageAlt} />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={shareTitle} />
+    <meta name="twitter:description" content={shareDescription} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={shareImageAlt} />
+
+    <script
+      id="seo-aeo-jsonld"
+      type="application/ld+json"
+      set:html={JSON.stringify(orgSchema)}
+    />
   </head>
   <body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-200">
-    <header class="fixed w-full bg-white/80 backdrop-blur-md border-b border-slate-200 z-50">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex justify-between items-center h-16">
-          <div class="flex-shrink-0">
-            <a href="/" class="text-2xl font-bold tracking-tight text-indigo-900">Invincible Ink.</a>
+    {!hideHeaderFooter && (
+      <header class="fixed w-full bg-white/85 backdrop-blur-md border-b border-slate-200 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between items-center h-16">
+            <div class="flex-shrink-0">
+              <a
+                href="/"
+                data-cms-text="global.brandName"
+                class="text-2xl font-bold tracking-tight text-indigo-900"
+              >
+                {g.brandName}
+              </a>
+            </div>
+            <nav class="hidden md:flex space-x-8" aria-label="Main navigation">
+              <a
+                href="/"
+                data-cms-text="global.navHome"
+                class="text-slate-600 hover:text-indigo-600 font-medium transition-colors"
+              >
+                {g.navHome}
+              </a>
+              <a
+                href="/services"
+                data-cms-text="global.navServices"
+                class="text-slate-600 hover:text-indigo-600 font-medium transition-colors"
+              >
+                {g.navServices}
+              </a>
+              <a
+                href="/results"
+                data-cms-text="global.navResults"
+                class="text-slate-600 hover:text-indigo-600 font-medium transition-colors"
+              >
+                {g.navResults}
+              </a>
+              <a
+                href="/testimonials"
+                data-cms-text="global.navTestimonials"
+                class="text-slate-600 hover:text-indigo-600 font-medium transition-colors"
+              >
+                {g.navTestimonials}
+              </a>
+            </nav>
+            <div class="hidden md:flex">
+              <a
+                href={g.calendlyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cms-cta-link="true"
+                data-cms-text="global.ctaLabel"
+                data-cta-track="book-a-call"
+                data-cta-source="header"
+                class="inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 transition-colors"
+              >
+                {g.ctaLabel}
+              </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="flex md:hidden">
+              <button
+                type="button"
+                id="mobile-nav-toggle"
+                aria-expanded="false"
+                aria-controls="mobile-nav-drawer"
+                aria-label="Toggle navigation menu"
+                class="inline-flex items-center justify-center p-2 rounded-md text-slate-700 hover:text-indigo-600 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
           </div>
-          <nav class="hidden md:flex space-x-8">
-            <a href="/" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Home</a>
-            <a href="/services" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Services</a>
-            <a href="/results" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Results</a>
-            <a href="/testimonials" class="text-slate-600 hover:text-indigo-600 font-medium transition-colors">Testimonials</a>
-          </nav>
-          <div class="hidden md:flex">
-            <a href="https://calendly.com/garethbcn/30min?month=2026-09" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
-              Book a Call
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-nav-drawer" hidden class="md:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+          <a href="/" data-cms-text="global.navHome" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">{g.navHome}</a>
+          <a href="/services" data-cms-text="global.navServices" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">{g.navServices}</a>
+          <a href="/results" data-cms-text="global.navResults" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">{g.navResults}</a>
+          <a href="/testimonials" data-cms-text="global.navTestimonials" class="block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-700">{g.navTestimonials}</a>
+          <div class="pt-2">
+            <a
+              href={g.calendlyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cms-cta-link="true"
+              data-cms-text="global.ctaLabel"
+              data-cta-track="book-a-call"
+              data-cta-source="mobile-header"
+              class="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-md shadow-sm text-base font-semibold text-white bg-indigo-600 hover:bg-indigo-700"
+            >
+              {g.ctaLabel}
             </a>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    )}
 
     <main class="min-h-screen">
       <slot />
     </main>
 
-    <footer class="bg-white border-t border-slate-200 mt-12 py-12">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <p class="text-slate-500">&copy; {new Date().getFullYear()} Invincible Ink. All rights reserved.</p>
-      </div>
-    </footer>
+    {!hideHeaderFooter && (
+      <footer class="bg-white border-t border-slate-200 mt-12 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <p class="text-slate-500 text-sm">
+            &copy; {new Date().getFullYear()} <span data-cms-text="global.footerCopyright">{g.footerCopyright}</span>
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-5 text-sm text-slate-500">
+            <a
+              data-cms-mailto="global.contactEmail"
+              data-cms-text="global.contactEmail"
+              data-cms-optional="true"
+              href={g.contactEmail ? `mailto:${g.contactEmail}` : '#'}
+              hidden={!g.contactEmail}
+              class="hover:text-indigo-600 transition-colors"
+            >
+              {g.contactEmail}
+            </a>
+            <a
+              data-cms-href="global.linkedinUrl"
+              data-cms-optional-href="global.linkedinUrl"
+              href={g.linkedinUrl || '#'}
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden={!g.linkedinUrl}
+              class="hover:text-indigo-600 transition-colors"
+            >
+              LinkedIn
+            </a>
+            <a
+              href="/admin"
+              class="text-slate-400 hover:text-indigo-600 transition-colors text-xs font-medium"
+            >
+              Admin
+            </a>
+          </div>
+        </div>
+      </footer>
+    )}
+
+    <script>
+      const SITE_CONTENT_STORAGE_KEY = 'invincible_ink_cms_site_content_v1';
+
+      function getByPath(obj: any, pathStr: string): any {
+        if (!obj || !pathStr) return undefined;
+        return pathStr.split('.').reduce((acc, part) => {
+          if (acc === null || acc === undefined) return undefined;
+          return acc[part];
+        }, obj);
+      }
+
+      function applySiteContentToDOM(siteContent: any) {
+        if (!siteContent || typeof siteContent !== 'object') return;
+
+        // 1. Update text nodes
+        document.querySelectorAll<HTMLElement>('[data-cms-text]').forEach((el) => {
+          const path = el.dataset.cmsText;
+          if (!path) return;
+          const val = getByPath(siteContent, path);
+          const isOptional = el.dataset.cmsOptional === 'true';
+          if (typeof val === 'string') {
+            const trimmed = val.trim();
+            if (isOptional) {
+              el.textContent = trimmed;
+              el.hidden = trimmed.length === 0;
+            } else if (val.length > 0) {
+              el.textContent = val;
+            }
+          }
+        });
+
+        // 2. Update images & optional image wrappers
+        document.querySelectorAll<HTMLImageElement>('img[data-cms-img]').forEach((img) => {
+          const path = img.dataset.cmsImg;
+          if (!path) return;
+          const val = getByPath(siteContent, path);
+          const wrapper = img.closest<HTMLElement>('[data-cms-img-wrapper]');
+          if (typeof val === 'string') {
+            const trimmed = val.trim();
+            if (trimmed.length > 0) {
+              img.src = trimmed;
+              img.hidden = false;
+              if (wrapper) wrapper.hidden = false;
+            } else {
+              img.hidden = true;
+              if (wrapper) wrapper.hidden = true;
+            }
+          }
+        });
+
+        document.querySelectorAll<HTMLImageElement>('img[data-cms-alt]').forEach((img) => {
+          const path = img.dataset.cmsAlt;
+          if (!path) return;
+          const altVal = getByPath(siteContent, path);
+          if (typeof altVal === 'string' && altVal.trim().length > 0) {
+            img.alt = altVal.trim();
+          }
+        });
+
+        // 3. Update CTA & href links
+        const calendlyUrl = siteContent?.global?.calendlyUrl;
+        if (typeof calendlyUrl === 'string' && calendlyUrl.trim().length > 0) {
+          document
+            .querySelectorAll<HTMLAnchorElement>('a[data-cms-cta-link="true"]')
+            .forEach((a) => {
+              a.href = calendlyUrl.trim();
+            });
+        }
+
+        document.querySelectorAll<HTMLAnchorElement>('a[data-cms-href]').forEach((a) => {
+          const path = a.dataset.cmsHref;
+          if (!path) return;
+          const val = getByPath(siteContent, path);
+          const isOptional = Boolean(a.dataset.cmsOptionalHref);
+          if (typeof val === 'string') {
+            const trimmed = val.trim();
+            if (trimmed.length > 0) {
+              a.href = trimmed;
+              if (isOptional) a.hidden = false;
+            } else if (isOptional) {
+              a.hidden = true;
+            }
+          }
+        });
+
+        document.querySelectorAll<HTMLAnchorElement>('a[data-cms-mailto]').forEach((a) => {
+          const path = a.dataset.cmsMailto;
+          if (!path) return;
+          const val = getByPath(siteContent, path);
+          if (typeof val === 'string') {
+            const trimmed = val.trim();
+            if (trimmed.length > 0) {
+              a.href = `mailto:${trimmed}`;
+              a.hidden = false;
+            } else {
+              a.hidden = true;
+            }
+          }
+        });
+
+        // 4. Update SEO & Open Graph tags live
+        const seo = siteContent?.seo;
+        if (seo && typeof seo === 'object') {
+          const cleanPath = window.location.pathname.replace(/\/+$/, '') || '/';
+          const pageTitles: Record<string, string | undefined> = {
+            '/': seo.homeTitle,
+            '/services': seo.servicesTitle,
+            '/results': seo.resultsTitle,
+            '/testimonials': seo.testimonialsTitle,
+          };
+          const pageDescs: Record<string, string | undefined> = {
+            '/': seo.homeDescription,
+            '/services': seo.servicesDescription,
+            '/results': seo.resultsDescription,
+            '/testimonials': seo.testimonialsDescription,
+          };
+
+          const nextTitle = pageTitles[cleanPath];
+          const nextDesc = pageDescs[cleanPath];
+          if (nextTitle) document.title = nextTitle;
+
+          const setMeta = (selector: string, contentVal: string | undefined) => {
+            if (!contentVal) return;
+            const el = document.querySelector<HTMLMetaElement>(selector);
+            if (el) el.setAttribute('content', contentVal);
+          };
+
+          if (nextDesc) setMeta('meta[name="description"]', nextDesc);
+          if (seo.keywords) setMeta('meta[name="keywords"]', seo.keywords);
+          if (seo.siteName) setMeta('meta[property="og:site_name"]', seo.siteName);
+
+          const shareTitle = cleanPath === '/' ? seo.shareTitle || nextTitle : nextTitle;
+          const shareDesc = cleanPath === '/' ? seo.shareDescription || nextDesc : nextDesc;
+          if (shareTitle) {
+            setMeta('meta[property="og:title"]', shareTitle);
+            setMeta('meta[name="twitter:title"]', shareTitle);
+          }
+          if (shareDesc) {
+            setMeta('meta[property="og:description"]', shareDesc);
+            setMeta('meta[name="twitter:description"]', shareDesc);
+          }
+          if (seo.shareImage) {
+            const absUrl = new URL(seo.shareImage, window.location.origin).href;
+            setMeta('meta[property="og:image"]', absUrl);
+            setMeta('meta[name="twitter:image"]', absUrl);
+          }
+          if (seo.shareImageAlt) {
+            setMeta('meta[property="og:image:alt"]', seo.shareImageAlt);
+            setMeta('meta[name="twitter:image:alt"]', seo.shareImageAlt);
+          }
+        }
+
+        // 5. Notify page-specific dynamic renderers (brands carousel, services, results, testimonials)
+        window.dispatchEvent(
+          new CustomEvent('invincible:cms-updated', { detail: siteContent })
+        );
+      }
+
+      // Mobile nav toggle
+      const mobileToggle = document.getElementById('mobile-nav-toggle');
+      const mobileDrawer = document.getElementById('mobile-nav-drawer');
+      mobileToggle?.addEventListener('click', () => {
+        if (!mobileDrawer) return;
+        const nextHidden = !mobileDrawer.hidden;
+        mobileDrawer.hidden = nextHidden;
+        mobileToggle.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
+      });
+
+      function initLiveCmsHydration() {
+        if (window.location.pathname.startsWith('/admin')) return;
+
+        let localSiteContent: any = null;
+        try {
+          const raw = localStorage.getItem(SITE_CONTENT_STORAGE_KEY);
+          if (raw) {
+            localSiteContent = JSON.parse(raw);
+            applySiteContentToDOM(localSiteContent);
+          }
+        } catch {
+          // ignore
+        }
+
+        fetch('/__cms-sync', { cache: 'no-store' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            if (!data || !data.ok) return;
+            if (data.siteContent && typeof data.siteContent === 'object') {
+              localStorage.setItem(
+                SITE_CONTENT_STORAGE_KEY,
+                JSON.stringify(data.siteContent)
+              );
+              applySiteContentToDOM(data.siteContent);
+            }
+            const ga4Id = data?.analytics?.ga4MeasurementId;
+            if (typeof ga4Id === 'string' && ga4Id.startsWith('G-')) {
+              const win = window as any;
+              if (!win.__invincibleGa4Loaded) {
+                win.__invincibleGa4Loaded = true;
+                const script = document.createElement('script');
+                script.async = true;
+                script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+                document.head.appendChild(script);
+                win.dataLayer = win.dataLayer || [];
+                win.gtag = function () {
+                  win.dataLayer.push(arguments);
+                };
+                win.gtag('js', new Date());
+                win.gtag('config', ga4Id, { anonymize_ip: true });
+              }
+            }
+          })
+          .catch(() => {});
+
+        // Record anonymous page view
+        fetch('/__cms-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'record-analytics',
+            eventType: 'page_view',
+            page: window.location.pathname,
+          }),
+        }).catch(() => {});
+      }
+
+      // Track Book a Call CTA clicks
+      document.addEventListener('click', (event) => {
+        const target = (event.target as HTMLElement | null)?.closest(
+          '[data-cta-track="book-a-call"]'
+        ) as HTMLAnchorElement | null;
+        if (!target) return;
+
+        const payload = {
+          page: window.location.pathname,
+          source: target.dataset.ctaSource || 'page',
+          destination: target.getAttribute('href') || '',
+          timestamp: new Date().toISOString(),
+        };
+
+        fetch('/__cms-sync', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: 'record-analytics',
+            eventType: 'book_a_call_click',
+            event: payload,
+          }),
+        }).catch(() => {});
+      });
+
+      initLiveCmsHydration();
+
+      // Forward Netlify Identity auth/invite/recovery tokens to /admin
+      if (
+        window.location.pathname !== '/admin' &&
+        window.location.hash &&
+        /(invite_token|confirmation_token|recovery_token|access_token)=/.test(
+          window.location.hash
+        )
+      ) {
+        window.location.replace(`/admin${window.location.hash}`);
+      }
+    </script>
   </body>
 </html>
