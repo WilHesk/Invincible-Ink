@@ -1372,7 +1372,7 @@ export default function AdminStudio({
                 {(
                   [
                     ["pages", "1. Copy, Photos & SEO"],
-                    ["brands", `2. Brand Logos (${(content.brands || []).length})`],
+                    ["brands", `2. Moving Logos Carousel (${(content.brands || []).length})`],
                     ["services", `3. Services (${(content.services || []).length})`],
                     ["results", `4. Results (${(content.caseStudies || []).length})`],
                     ["testimonials", `5. Testimonials (${(content.testimonials || []).length})`],
@@ -1449,7 +1449,7 @@ export default function AdminStudio({
                   <div className="space-y-2">
                     {(
                       [
-                        ["home", "Home Page (/)", "Hero, Photos & Why Human"],
+                        ["home", "Home Page (/)", "Hero, Photos, Carousel & Why Human"],
                         ["servicesPage", "Services Header (/services)", "Intro copy & bottom CTA"],
                         ["resultsPage", "Results Header (/results)", "Intro copy & bottom CTA"],
                         ["testimonialsPage", "Testimonials Header (/testimonials)", "Intro copy & bottom CTA"],
@@ -1476,6 +1476,24 @@ export default function AdminStudio({
                         <span className="text-indigo-500 font-bold">&rarr;</span>
                       </button>
                     ))}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setActiveTab("brands");
+                        window.scrollTo({ top: 0, behavior: "smooth" });
+                      }}
+                      className="w-full text-left p-4 rounded-xl border border-indigo-200 bg-slate-900 hover:bg-indigo-950 text-white transition-all cursor-pointer flex items-center justify-between gap-3 shadow-sm"
+                    >
+                      <div>
+                        <div className="font-bold text-sm">
+                          Moving Logos Carousel ({(content.brands || []).length})
+                        </div>
+                        <div className="text-xs text-indigo-200 mt-0.5">
+                          Upload logos, auto-clean backgrounds &amp; resize
+                        </div>
+                      </div>
+                      <span className="text-indigo-300 font-bold">&rarr;</span>
+                    </button>
                   </div>
                 </div>
 
@@ -1483,13 +1501,25 @@ export default function AdminStudio({
                 <div className="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
                   {activePageSection === "home" && (
                     <>
-                      <div className="border-b border-slate-100 pb-4">
-                        <h3 className="text-2xl font-extrabold text-slate-900">
-                          Home Page (/)
-                        </h3>
-                        <p className="text-sm text-slate-500">
-                          Edit every line of hero copy, optional hero photo, and the “Why Human?” section. Manage carousel logos in Tab 2.
-                        </p>
+                      <div className="border-b border-slate-100 pb-4 flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                          <h3 className="text-2xl font-extrabold text-slate-900">
+                            Home Page (/)
+                          </h3>
+                          <p className="text-sm text-slate-500">
+                            Edit hero copy, optional hero photo, the moving brand logos carousel, and the “Why Human?” section.
+                          </p>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setActiveTab("brands");
+                            window.scrollTo({ top: 0, behavior: "smooth" });
+                          }}
+                          className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-indigo-600 text-white font-bold text-xs transition-colors cursor-pointer"
+                        >
+                          Upload &amp; Manage Carousel Logos &rarr;
+                        </button>
                       </div>
 
                       <div className="space-y-4">
@@ -1641,6 +1671,96 @@ export default function AdminStudio({
                           onAltChange: (alt) =>
                             updateNested("home", "heroImageAlt", alt),
                         })}
+                      </div>
+
+                      {/* Inline Moving Brand Logos Carousel Quick Uploader */}
+                      <div className="pt-6 border-t border-slate-100 space-y-4">
+                        <div className="flex flex-wrap items-center justify-between gap-3">
+                          <div>
+                            <h4 className="text-xs font-bold text-indigo-600 uppercase tracking-widest">
+                              Moving Brand Logos Carousel ({(content.brands || []).length} Logos)
+                            </h4>
+                            <p className="text-xs text-slate-500 mt-1">
+                              Upload new logos straight to the moving carousel below, or open the full manager to resize, reorder, or delete logos.
+                            </p>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setActiveTab("brands");
+                              window.scrollTo({ top: 0, behavior: "smooth" });
+                            }}
+                            className="px-3.5 py-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs cursor-pointer"
+                          >
+                            Resize, Reorder &amp; Delete All ({(content.brands || []).length}) &rarr;
+                          </button>
+                        </div>
+
+                        <div className="rounded-xl overflow-hidden border border-slate-200">
+                          <div className="bg-black py-5 px-4 overflow-x-auto">
+                            <div className="flex items-center gap-10 min-w-max">
+                              {(content.brands || []).map((logo: any, idx: number) => (
+                                <div
+                                  key={logo.id || idx}
+                                  className="h-12 w-24 flex items-center justify-center shrink-0"
+                                >
+                                  <img
+                                    src={logo.src}
+                                    alt={logo.name}
+                                    className="max-h-full max-w-full object-contain grayscale opacity-80"
+                                    style={{ transform: `scale(${logo.scale ?? 1})` }}
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                          <div className="bg-slate-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-200">
+                            <div className="flex flex-col sm:flex-row sm:items-center gap-2">
+                              <label
+                                htmlFor="home-logo-clean-mode"
+                                className="text-xs font-bold text-slate-700 shrink-0"
+                              >
+                                Background cleanup:
+                              </label>
+                              <select
+                                id="home-logo-clean-mode"
+                                value={logoCleanMode}
+                                onChange={(e) =>
+                                  setLogoCleanMode(e.target.value as LogoCleanMode)
+                                }
+                                className="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-800"
+                              >
+                                <option value="dark-bg">
+                                  Auto-clean black/dark bg &rarr; white PNG
+                                </option>
+                                <option value="light-bg">
+                                  Auto-clean white/light bg &rarr; white PNG
+                                </option>
+                                <option value="original">
+                                  Keep original transparent PNG / SVG
+                                </option>
+                              </select>
+                            </div>
+                            <label className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shadow-sm shrink-0">
+                              <span>
+                                {uploadingKey === "new-logos"
+                                  ? "Uploading…"
+                                  : "+ Upload Carousel Logo(s)"}
+                              </span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                multiple
+                                className="sr-only"
+                                disabled={uploadingKey === "new-logos"}
+                                onChange={(e) => {
+                                  handleNewLogosUpload(e.target.files);
+                                  e.target.value = "";
+                                }}
+                              />
+                            </label>
+                          </div>
+                        </div>
                       </div>
 
                       <div className="pt-6 border-t border-slate-100 space-y-4">
@@ -2454,56 +2574,22 @@ export default function AdminStudio({
                 =========================================================== */}
             {activeTab === "brands" && (
               <div className="space-y-8">
-                {/* Live Black Strip Preview */}
-                <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
-                  <div className="bg-white px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
-                    <div>
-                      <h2 className="text-xl font-extrabold text-slate-900">
-                        Live Carousel Balance Preview
-                      </h2>
-                      <p className="text-xs text-slate-500">
-                        Preview how every logo looks side-by-side on the black strip as you adjust individual scale sliders below.
-                      </p>
-                    </div>
-                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
-                      {(content.brands || []).length} logos active
-                    </span>
-                  </div>
-                  <div className="bg-black py-8 px-6 overflow-x-auto">
-                    <div className="flex items-center gap-12 min-w-max">
-                      {(content.brands || []).map((logo: any, idx: number) => (
-                        <div
-                          key={logo.id || idx}
-                          className="h-16 w-32 md:h-20 md:w-40 flex items-center justify-center shrink-0"
-                        >
-                          <img
-                            src={logo.src}
-                            alt={logo.name}
-                            className="max-h-full max-w-full object-contain grayscale opacity-75"
-                            style={{ transform: `scale(${logo.scale ?? 1})` }}
-                          />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Upload New Logos Panel with Auto-Clean Background Removal */}
-                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+                {/* Upload New Logos Panel with Drag & Drop + Auto-Clean Background Removal */}
+                <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-5">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div>
-                      <h3 className="text-lg font-extrabold text-slate-900">
-                        Upload New Brand Logos
-                      </h3>
-                      <p className="text-sm text-slate-500">
-                        Upload one or multiple logos at once. Choose how you want backgrounds cleaned automatically — no Photoshop required!
+                      <h2 className="text-2xl font-extrabold text-slate-900">
+                        Upload Logos for the Moving Carousel
+                      </h2>
+                      <p className="text-sm text-slate-500 mt-0.5">
+                        Upload one or multiple brand logos at once. Choose how you want backgrounds cleaned automatically — no Photoshop required!
                       </p>
                     </div>
-                    <label className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer shadow-sm shrink-0">
+                    <label className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold cursor-pointer shadow-sm shrink-0">
                       <span>
                         {uploadingKey === "new-logos"
                           ? "Processing logos…"
-                          : "+ Upload Logo(s)"}
+                          : "+ Choose Logo File(s)"}
                       </span>
                       <input
                         type="file"
@@ -2519,7 +2605,39 @@ export default function AdminStudio({
                     </label>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+                  {/* Click or Drag & Drop Upload Box */}
+                  <label
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      if (e.dataTransfer?.files?.length) {
+                        handleNewLogosUpload(e.dataTransfer.files);
+                      }
+                    }}
+                    className="block rounded-xl border-2 border-dashed border-indigo-300 bg-indigo-50/40 hover:bg-indigo-50/80 transition-colors p-6 text-center cursor-pointer"
+                  >
+                    <p className="text-sm font-extrabold text-indigo-950">
+                      {uploadingKey === "new-logos"
+                        ? "Processing & uploading logo files…"
+                        : "Click here or drag & drop logo images (PNG, JPG, WebP, SVG)"}
+                    </p>
+                    <p className="text-xs text-slate-600 mt-1">
+                      New logos are added straight to the moving carousel — remember to click “Save &amp; Publish Live” when ready.
+                    </p>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      multiple
+                      className="sr-only"
+                      disabled={uploadingKey === "new-logos"}
+                      onChange={(e) => {
+                        handleNewLogosUpload(e.target.files);
+                        e.target.value = "";
+                      }}
+                    />
+                  </label>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                     {(
                       [
                         [
@@ -2557,6 +2675,40 @@ export default function AdminStudio({
                         </div>
                       </button>
                     ))}
+                  </div>
+                </div>
+
+                {/* Live Black Strip Preview */}
+                <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm">
+                  <div className="bg-white px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <h3 className="text-xl font-extrabold text-slate-900">
+                        Live Carousel Balance Preview
+                      </h3>
+                      <p className="text-xs text-slate-500">
+                        Preview how every logo looks side-by-side on the black strip as you adjust individual scale sliders below.
+                      </p>
+                    </div>
+                    <span className="text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-700">
+                      {(content.brands || []).length} logos active
+                    </span>
+                  </div>
+                  <div className="bg-black py-8 px-6 overflow-x-auto">
+                    <div className="flex items-center gap-12 min-w-max">
+                      {(content.brands || []).map((logo: any, idx: number) => (
+                        <div
+                          key={logo.id || idx}
+                          className="h-16 w-32 md:h-20 md:w-40 flex items-center justify-center shrink-0"
+                        >
+                          <img
+                            src={logo.src}
+                            alt={logo.name}
+                            className="max-h-full max-w-full object-contain grayscale opacity-75"
+                            style={{ transform: `scale(${logo.scale ?? 1})` }}
+                          />
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
